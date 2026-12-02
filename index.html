@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKA Timer 觀看端</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    padding: 36px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: "Noto Sans TC", sans-serif;
+  }
+  h1 { font-size: 28px; font-weight: 600; }
+  .hint { margin-top: -16px; color: #94a3b8; font-size: 14px; text-align: center; }
+  .timers { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .timer {
+    min-width: 190px;
+    padding: 24px 30px;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    background: #1e293b;
+    text-align: center;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .timer.active { border-color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, .35); }
+  .timer.warning { border-color: #ef4444; box-shadow: 0 0 24px rgba(239, 68, 68, .5); }
+  .timer.warning .value { color: #ef4444; }
+  .timer .key {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 14px;
+    border-radius: 6px;
+    background: #334155;
+    font-family: monospace;
+    font-size: 15px;
+  }
+  .timer .name { margin-bottom: 10px; font-size: 20px; font-weight: 600; }
+  .timer .value {
+    color: #38bdf8;
+    font-size: 56px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer .label { margin-top: 6px; color: #94a3b8; font-size: 14px; }
+  .bar { height: 6px; margin-top: 14px; overflow: hidden; border-radius: 3px; background: #334155; }
+  .bar > div { height: 100%; width: 100%; background: #38bdf8; }
+  #syncStatus { min-height: 20px; color: #94a3b8; font-size: 13px; text-align: center; }
+  @media (max-width: 480px) {
+    .timer { min-width: 145px; padding: 18px; }
+    .timer .value { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+  <h1>倒數計時器</h1>
+  <p class="hint">唯讀觀看端 · 計時器由 AKA Timer 控制</p>
+  <div class="timers" id="timers"></div>
+  <div id="syncStatus" role="status">正在連線…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="./supabase-config.js"></script>
+<script src="./timer-config.js"></script>
+<script src="./supabase-sync.js"></script>
+<script src="./timer-viewer.js"></script>
+</body>
+</html>
