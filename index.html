@@ -52,6 +52,18 @@
   .bar { height: 6px; margin-top: 14px; overflow: hidden; border-radius: 3px; background: #334155; }
   .bar > div { height: 100%; width: 100%; background: #38bdf8; }
   #syncStatus { min-height: 20px; color: #94a3b8; font-size: 13px; text-align: center; }
+  .viewer-audio { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+  .viewer-audio button {
+    padding: 9px 16px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .viewer-audio button:hover { background: #334155; }
+  #voiceStatus { color: #94a3b8; font-size: 13px; }
   @media (max-width: 480px) {
     .timer { min-width: 145px; padding: 18px; }
     .timer .value { font-size: 44px; }
@@ -62,12 +74,17 @@
   <h1>倒數計時器</h1>
   <p class="hint">唯讀觀看端 · 計時器由 AKA Timer 控制</p>
   <div class="timers" id="timers"></div>
+  <div class="viewer-audio">
+    <button id="voiceToggle" type="button" aria-pressed="false">啟用語音提醒</button>
+    <span id="voiceStatus" role="status">語音提醒目前關閉</span>
+  </div>
   <div id="syncStatus" role="status">正在連線…</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="./supabase-config.js"></script>
 <script src="./timer-config.js"></script>
 <script src="./supabase-sync.js"></script>
+<script src="./timer-viewer-core.js"></script>
 <script src="./timer-viewer.js"></script>
 </body>
 </html>
